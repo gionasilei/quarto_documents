@@ -81,12 +81,6 @@ First lets load the needed packages.[^1]
 
 Then lets import the Sara_dataset into R using the `read_excel()` function.
 
-##  {.unlisted}
-
-```{r}
-glimpse(dataset)
-```
-
 ## Taking a closer look at some of the variables {transition="slide"}
 
 ::: {style="font-size: .85em;"}
