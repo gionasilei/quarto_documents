@@ -27,7 +27,7 @@ format:
               <style>
               #title-slide .title {
                 font-size: em;
-                color: #9B0014;
+                color: 	#d896ff;
               }
               .slide-logo {
                 height: 50px !important;
