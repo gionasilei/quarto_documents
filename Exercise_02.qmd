@@ -6,7 +6,7 @@ format:
   revealjs:
     code-line-numbers: false
     auto-stretch: false
-    theme: default
+    theme: dracula
     slide-number: c/t
     transition: slide
     background-transition: fade
@@ -50,8 +50,6 @@ execute:
 editor: source
 ---
 
-
-
 ## Importing the Sara_dataset.xls into R {transition="slide"}
 
 \
@@ -75,21 +73,19 @@ dataset <- read_excel("Sara_dataset.xls")
 
 \
 
-First lets load the needed packages.^[package `readxl` is loaded separately because it's not part of the core tidyverse.]
+First lets load the needed packages.[^1]
+
+[^1]: package `readxl` is loaded separately because it's not part of the core tidyverse.
 
 \
 
 Then lets import the Sara_dataset into R using the `read_excel()` function.
 
-
-
-## {.unlisted}
+##  {.unlisted}
 
 ```{r}
 glimpse(dataset)
 ```
-
-
 
 ## Taking a closer look at some of the variables {transition="slide"}
 
@@ -110,22 +106,24 @@ glimpse(dataset)
 [$\bar{x} =$ `r round(mean(dataset$statquiz, na.rm = TRUE), 2)`  $s =$ `r round(sd(dataset$statquiz, na.rm = TRUE), 2)`]{.fragment .fade-left}
 :::
 
-
-
-# Analysing the variables {transition=“zoom”}
-
-
+# Analysing the variables {transition="“zoom”"}
 
 ## Math pre-test
 
 ::: {style="font-size: .6em;"}
 Self reported fear of mathematics and performance in the mathematics pre-test are negatively correlated\
-(**$r =$ `r round(cor(dataset$phobia, dataset$mathquiz, use = "complete.obs"), 2)`**)^[*Pearson's* $r$, calculated with $\frac{s_{xy}}{s_{x}s_{y}}$]
+($r =$ `r round(cor(dataset$phobia, dataset$mathquiz, use = "complete.obs"), 2)`)[^2]
 :::
+
+[^2]: *Pearson's* $r$, calculated with $\frac{s_{xy}}{s_{x}s_{y}}$
 
 ```{r}
 #| echo: FALSE
 #| warning: FALSE
+#| fig-width: 6
+#| fig-height: 4
+#| fig-align: center
+
 dataset |> 
   ggplot(
     aes(
@@ -144,21 +142,26 @@ dataset |>
   theme(
     plot.title = element_text(face = "bold"),
     plot.caption = element_text(size = 15)
-  )
+  ) +
+  theme_linedraw()
 ```
-
-
 
 ## Stat pre-test
 
 ::: {style="font-size: .6em;"}
 Self reported fear of mathematics and performance in the statistics pre-test are negatively correlated\
-(**$r =$ `r round(cor(dataset$phobia, dataset$statquiz, use = "complete.obs"), 2)`**)^[*Pearson's* $r$, calculated with $\frac{s_{xy}}{s_{x}s_{y}}$]
+($r =$ `r round(cor(dataset$phobia, dataset$statquiz, use = "complete.obs"), 2)`)[^3]
 :::
+
+[^3]: *Pearson's* $r$, calculated with $\frac{s_{xy}}{s_{x}s_{y}}$
 
 ```{r}
 #| echo: FALSE
 #| warning: FALSE
+#| fig-width: 6
+#| fig-height: 4
+#| fig-align: center
+
 dataset |> 
   ggplot(
     aes(
@@ -177,10 +180,9 @@ dataset |>
   theme(
     plot.title = element_text(face = "bold"),
     plot.caption = element_text(size = 15)
-  )
+  ) +
+  theme_linedraw()
 ```
-
-
 
 ## Summarizing the results
 
@@ -193,31 +195,49 @@ Score on a [statistics pre-test]{style="color: red;"} (0-10 scale)\
 :::
 
 ::: {.column width="10%"}
-$\bar{x}$^[sample mean, calculated with $\frac{\sum_{i=1}^{n} x_i}{n}$]\
+$\bar{x}$[^4]\
 `r round(mean(dataset$phobia), 2)`\
 `r round(sd(dataset$mathquiz, na.rm = TRUE), 2)`\
 `r round(sd(dataset$statquiz, na.rm = TRUE), 2)`\
 :::
 
 ::: {.column width="10%"}
-$s$^[sample standard deviation, calculated with $\sqrt{s^{2}}$]\
+$s$[^5]\
 `r round(sd(dataset$phobia), 2)`\
 `r round(sd(dataset$mathquiz), 2)`\
 `r round(sd(dataset$statquiz), 2)`
 :::
 
 ::: {.column width="10%"}
-$r$^[correlation with self-reported fear of mathematics, calculated using *Pearson's* $r$ ($\frac{s_{xy}}{s_{x}s_{y}}$)]\
+$r$[^6]\
 1\
 `r round(cor(dataset$phobia, dataset$mathquiz, use = "complete.obs"), 2)`\
 `r round(cor(dataset$phobia, dataset$statquiz, use = "complete.obs"), 2)`
 :::
 :::::::
 
+[^4]: Sample mean, calculated with $\frac{\sum_{i=1}^{n} x_i}{n}$
+
+[^5]: Sample standard deviation, calculated with $\sqrt{s^{2}}$ ($s^{2} = \frac{\sum_{i=1}^{n} (x_i - \bar{x})^{2}}{n - 1}$)
+
+[^6]: Correlation with **self-reported fear of mathematics**, calculated using *Pearson's* $r$ ($\frac{s_{xy}}{s_{x}s_{y}}$)
+
+##
+
+From the analysis we can conclude that in our sample the performance in a mathematical and a statistical test where negatively correlated with math anxiety (MA).\
+\
+This results are consistent with the current research on the topic: a meta-analysis conducted by @zangetal found a robust negative link between math anxiety and math performance.\
+
+##
 
 
 
+Another study also found that countries with higher-than-average student math performance also tend to have lower-than-average student math anxiety [@foleyetal], as seen in @fig-1
 
+![**Fig. 1.** Country-level Program for International Student Assessment (PISA) math score in relation to country-level math anxiety. @foleyetal](images/countries.jpg){fig-align="center" width=60% #fig-1}
 
+## References
 
+::: {#refs}
+:::
 
