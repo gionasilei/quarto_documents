@@ -2,9 +2,8 @@ project:
   type: book
 
 book:
-  title: "book"
-  author: "Norah Jones"
-  date: "12/1/2026"
+  title: "My beautiful thesis"
+  author: "Beautiful name"
   chapters:
     - index.qmd
     - intro.qmd
@@ -14,12 +13,18 @@ book:
 bibliography: references.bib
 
 format:
-  html:
-    theme:
-      - cosmo
-      - brand
   pdf:
-    documentclass: scrreprt
+    documentclass: book
+    papersize: a4
+    fontsize: 12pt
+    margin-left: 1.5in   
+    margin-right: 1in
+    toc: true            
+    number-sections: true
+    colorlinks: true    
+    fontfamily: times
 
-editor: visual
+
+execute:
+  cache: true 
 
